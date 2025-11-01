@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laptops - Store</title>
+  <meta name="description" content="Shop HP, Dell, Lenovo, and MacBook laptops at the best prices with free delivery, EMI options, and warranty." />
+  <meta name="keywords" content="laptops, HP, Dell, Lenovo, MacBook, gaming laptops, online store, Croma" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      color: #222;
+      scroll-behavior: smooth;
+    }
+    /* Navbar */
+    .navbar {
+      background: #000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .navbar .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .menu-btn {
+      position: relative;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .menu-btn .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-right: 6px;
+    }
+    .menu-btn .bars span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+    }
+    .dropdown {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: #111;
+      border-radius: 8px;
+      padding: 10px 0;
+      display: none;
+      min-width: 170px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .dropdown.show {
+      display: block;
+    }
+    .dropdown a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      transition: background 0.3s;
+    }
+    .dropdown a:hover {
+      background: #00a78e;
+    }
+    .navbar input {
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: none;
+      width: 320px;
+      font-size: 14px;
+      outline: none;
+    }
+    .navbar .icons {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      align-items: center;
+    }
+    .icons span:hover {
+      transform: scale(1.2);
+      transition: 0.3s ease;
+      color: #00a78e;
+    }
+    /* Hero */
+    .hero-banner {
+      background: linear-gradient(to right, #00a78e, #007a5c);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    .hero-banner h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+    .hero-banner p {
+      font-size: 18px;
+    }
+    /* Slideshow */
+    .slideshow-container {
+      position: relative;
+      max-width: 100%;
+      margin: auto;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      animation: fadeSlide 2s ease 10s;
+    }
+    .slide img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    
+    .dots {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .dot {
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+      transition: 1s ease;
+    }
+    .active {
+      background-color: #00a78e;
+    }
+    /* Processor Sections */
+    .processor-section {
+      background: #181818;
+      margin-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .processor-bg {
+      position: relative;
+      width: 100%;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 50px;
+    }
+    .processor-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.45);
+      pointer-events: none;
+      user-select: none;
+    }
+    .processor-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 24, 24, 0.5);
+      z-index: 1;
+    }
+    .processor-title {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin: 0;
+      padding-top: 20px;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+    .processor-cards {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 80px 0 36px 0;
+    }
+    .processor-card {
+      background: #222;
+      color: #fff;
+      border-radius: 14px;
+      text-align: center;
+      min-width: 170px;
+      min-height: 170px;
+      padding: 32px 18px 20px 18px;
+      box-shadow: 0 6px 32px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .processor-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 16px 32px rgba(0, 167, 142, 0.2);
+      background: #262f2f;
+    }
+    .processor-type {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .processor-label {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .processor-desc {
+      font-size: 1rem;
+      color: #ccc;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    /* Ryzen Processor Section */
+    .ryzen-section {
+      background: #181818;
+      margin-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ryzen-section .processor-bg {
+      padding-top: 50px;
+    }
+    /* Snapdragon Processor Section */
+    .snapdragon-section {
+      background: #181818;
+      margin-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .snapdragon-section .processor-bg {
+      padding-top: 50px;
+    }
+    /* Unified Featured Laptops & Why Shop With Us with gray accents */
+    .section-unified {
+      background: #181818;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 50px auto 40px auto;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(212, 210, 210, 0.3);
+      color: #fff;
+    }
+    .section-unified h2 {
+      color: #d4d2d2;
+      font-weight: 700;
+      font-size: 2.4rem;
+      margin-bottom: 36px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .section-unified .grid,
+    .section-unified .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+    .section-unified .card,
+    .section-unified .feature {
+      background: #222;
+      border-radius: 14px;
+      padding: 30px 24px;
+      width: 260px;
+      box-shadow: 0 8px 24px rgba(212, 210, 210, 0.2);
+      transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      cursor: default;
+    }
+    .section-unified .card:hover,
+    .section-unified .feature:hover {
+      background: #b0aeae;
+      color: #181818;
+      box-shadow: 0 16px 32px rgba(212, 210, 210, 0.6);
+      cursor: pointer;
+    }
+    .section-unified .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .section-unified .card:hover img {
+      transform: scale(1.05);
+    }
+    .section-unified .card .price {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 24px;
+      color: #d4d2d2;
+      transition: color 0.3s ease;
+    }
+    .section-unified .card:hover .price {
+      color: #888787;
+    }
+    .section-unified .card .card-body h3,
+    .section-unified .feature p {
+      color: inherit;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .section-unified .card button {
+      margin-top: auto;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      background: #d4d2d2;
+      color: #181818;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 210, 210, 0.5);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .section-unified .card:hover button {
+      background: #a7a5a5;
+      color: #1a1a1a;
+      box-shadow: 0 8px 24px rgba(167, 165, 165, 0.8);
+    }
+    .section-unified .feature span {
+      font-size: 44px;
+      margin-bottom: 18px;
+      color: #d4d2d2;
+      transition: color 0.3s ease;
+      display: block;
+    }
+    .section-unified .feature:hover span {
+      color: #9e9c9c;
+    }
+    .section-unified .feature p {
+      font-size: 16px;
+      margin: 0;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+    .section-unified .feature:hover p {
+      color: #9e9c9c;
+    }
+    /* Footer */
+    .footer {
+      background: linear-gradient(to right, #007a5c, #004d3d);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .footer h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    .footer p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .footer button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background: #fff;
+      color: #007a5c;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .footer button:hover {
+      background: #00a78e;
+      color: #fff;
+      transform: scale(1.05);
+    }
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes fadeSlide {
+      from {opacity: 0; transform: scale(1.05);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .navbar input {
+        width: 100%;
+      }
+      .slide img {
+        height: 220px;
+      }
+      .processor-cards {
+        gap: 16px;
+      }
+      .processor-card {
+        min-width: 130px;
+        padding: 18px 8px;
+      }
+      .processor-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+      .section-unified {
+        padding: 30px 15px;
+      }
+      .section-unified h2 {
+        font-size: 26px;
+      }
+      .section-unified .grid,
+      .section-unified .feature-grid {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <div class="logo">Abhishek Sales</div>
+      <div class="menu-btn">
+        <div style="display: flex; align-items: center">
+          <div class="bars"><span></span><span></span><span></span></div>
+          <span>Menu</span>
+        </div>
+        <div class="dropdown">
+          <a href="HP.html">HP</a>
+          <a href="dell.html">Dell</a>
+          <a href="lenovo.html">Lenovo</a>
+          <a href="apple.html">Apple</a>
+          
+        </div>
+      </div>
+    </div>
+    <div class="menu"><input type="text" placeholder="What are you looking for ?" /></div>
+    <div class="icons"><span>📍 Varanasi, 221007</span> <span>👤</span> <span>🛒</span></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-banner">
+    <h1>Find Your Perfect Laptop</h1>
+    <p>Choose from a wide range of latest laptops with top features & affordable prices</p>
+  </div>
+
+  <!-- Slideshow -->
+  <div class="slideshow-container">
+    <div class="slide"><img src="slide 1.webp" alt="Workstation" loading="lazy"/></div>
+    <div class="slide"><img src="slide 2.webp" alt="Dell laptop" loading="lazy"/></div>
+    <div class="slide"><img src="slide 3.webp" alt="Apple MacBook Air" loading="lazy"/>
+      <div class="slide"><img src="slide 4.webp" alt="Apple MacBook Air" loading="lazy"/>
+    
+</div>
+  </div>
+  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+
+  <!-- Intel Processor Section -->
+  <section class="processor-section">
+    <div class="processor-bg">
+      <div class="processor-overlay"></div>
+      <img src="Intel-11th_Gen-Core-desktop-1.jpg" alt="Intel 11th Gen Core Processor" class="processor-img" draggable="false"/>
+      <h2 class="processor-title">Your Preferred Processor</h2>
+      <div class="processor-cards">
+        <div class="processor-card"><div class="processor-type">i3</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Casual Use</div></div>
+        <div class="processor-card"><div class="processor-type">i5</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Professional Use</div></div>
+        <div class="processor-card"><div class="processor-type">i7</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Business Use</div></div>
+        <div class="processor-card"><div class="processor-type">i9</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Pros</div></div>
+        <div class="processor-card"><div class="processor-type">Core Ultra</div><div class="processor-label">Processor</div><div class="processor-desc">Recommended AI Powered</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ryzen Processor Section -->
+  <section class="processor-section ryzen-section">
+    <div class="processor-bg">
+      <div class="processor-overlay"></div>
+      <img src="amd-ryzen-100842515-orig-1.webp" alt="AMD Ryzen Processor" class="processor-img" draggable="false"/>
+      <h2 class="processor-title">Your Preferred Ryzen Processor</h2>
+      <div class="processor-cards">
+        <div class="processor-card"><div class="processor-type">Ryzen 3</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Casual Use</div></div>
+        <div class="processor-card"><div class="processor-type">Ryzen 5</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Professional Use</div></div>
+        <div class="processor-card"><div class="processor-type">Ryzen 7</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Business Use</div></div>
+        <div class="processor-card"><div class="processor-type">Ryzen 9</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Pros</div></div>
+        <div class="processor-card"><div class="processor-type">Ryzen Ultra</div><div class="processor-label">Processor</div><div class="processor-desc">Recommended AI Powered</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Snapdragon Processor Section -->
+  <section class="processor-section snapdragon-section">
+    <div class="processor-bg">
+      <div class="processor-overlay"></div>
+      <img src="4047a85e0a3f489702cbab08eabb8d8b.webp" alt="Snapdragon Processor" class="processor-img" draggable="false"/>
+      <h2 class="processor-title">Your Preferred Snapdragon Processor</h2>
+      <div class="processor-cards">
+        <div class="processor-card"><div class="processor-type">Snapdragon 400</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Casual Use</div></div>
+        <div class="processor-card"><div class="processor-type">Snapdragon 600</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Professional Use</div></div>
+        <div class="processor-card"><div class="processor-type">Snapdragon 700</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Business Use</div></div>
+        <div class="processor-card"><div class="processor-type">Snapdragon 800</div><div class="processor-label">Processor</div><div class="processor-desc">Ideal for Pros</div></div>
+        <div class="processor-card"><div class="processor-type">Snapdragon Ultra</div><div class="processor-label">Processor</div><div class="processor-desc">Recommended AI Powered</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Laptops and Why Shop With Us -->
+  <div class="section-unified">
+    <div class="products">
+      <h2>Featured Laptops</h2>
+      <div class="grid" id="productGrid"></div>
+    </div>
+    <div class="features">
+      <h2>Why Shop With Us?</h2>
+      <div class="feature-grid">
+        <div class="feature"><span>🚚</span><p>Free Fast Delivery</p></div>
+        <div class="feature"><span>💳</span><p>Easy EMI Options</p></div>
+        <div class="feature"><span>🔒</span><p>Secure Payments</p></div>
+        <div class="feature"><span>🛠️</span><p>1 Year Warranty</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <h2>Ready to Upgrade Your Laptop?</h2>
+    <p>Shop the latest laptops with unbeatable offers and fast delivery.</p>
+    <button>Shop Now</button>
+  </div>
+
+  <script>
+    // Dropdown showtime with delay
+    const menuBtn = document.querySelector(".menu-btn");
+    const dropdown = document.querySelector(".dropdown");
+    let hideTimer;
+    menuBtn.addEventListener("mouseenter", () => {
+      clearTimeout(hideTimer);
+      dropdown.classList.add("show");
+    });
+    menuBtn.addEventListener("mouseleave", () => {
+      hideTimer = setTimeout(() => dropdown.classList.remove("show"), 600);
+    });
+    dropdown.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+    dropdown.addEventListener("mouseleave", () => {
+      hideTimer = setTimeout(() => dropdown.classList.remove("show"), 600);
+    });
+    // Slideshow
+    let slideIndex = 0;
+    function showSlides() {
+      let slides = document.getElementsByClassName("slide");
+      let dots = document.getElementsByClassName("dot");
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+      slides[slideIndex - 1].style.display = "block";
+      dots[slideIndex - 1].className += " active";
+      setTimeout(showSlides, 3000);
+    }
+    showSlides();
+    document.querySelectorAll(".dot").forEach((dot, i) => dot.addEventListener("click", () => {
+      slideIndex = i;
+      showSlides();
+    }));
+    // Scroll reveal
+    window.addEventListener("scroll", () => {
+      document.querySelectorAll(".card").forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) card.classList.add("visible");
+      });
+    });
+    // Dynamic products
+    const products = [
+      { name: "HP Pavilion 15", desc: "Intel i5, 8GB RAM, 512GB SSD", price: 54990, img: "hp pav.jpg" },
+      { name: "Dell Inspiron 14", desc: "Intel i3, 8GB RAM, 256GB SSD", price: 39990, img: "dell.jpg" },
+      { name: "Lenovo IdeaPad Slim 5", desc: "Ryzen 5, 16GB RAM, 512GB SSD", price: 62990, img: "lenevo.jpg" },
+      { name: "Apple MacBook Air M1", desc: "8GB RAM, 256GB SSD, Retina Display", price: 92900, img: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9" }
+    ];
+    const grid = document.getElementById("productGrid");
+    products.forEach(p => {
+      grid.innerHTML += `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <p class="price">${new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(p.price)}</p>
+            <button>Add to Cart</button>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

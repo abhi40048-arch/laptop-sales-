@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HP Laptops - Abhishek Sales</title>
+  <meta name="description" content="Shop HP laptops at the best prices with free delivery, EMI options, and warranty." />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background-color:#fff; color:#222; scroll-behavior: smooth; }
+
+    /* Navbar */
+    .navbar {
+      background: #000; color:#fff; display:flex; align-items:center; justify-content:space-between;
+      padding:12px 20px; position: sticky; top:0; z-index:100;
+    }
+    .navbar-left { display:flex; align-items:center; gap:20px; }
+    .logo { font-size:26px; font-weight:bold; color:#fff; }
+    .menu-btn { position: relative; cursor: pointer; font-size:16px; }
+    .menu-btn .bars { display:flex; flex-direction:column; gap:3px; margin-right:6px; }
+    .menu-btn .bars span { display:block; width:18px; height:2px; background:#fff; border-radius:2px; }
+    .dropdown { position:absolute; top:40px; left:0; background:#111; border-radius:8px; padding:10px 0; display:none; min-width:170px; box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+    .dropdown.show { display:block; }
+    .dropdown a { display:block; color:#fff; text-decoration:none; padding:10px 16px; transition:background 0.3s; }
+    .dropdown a:hover { background:#00a78e; }
+    .navbar input { padding:10px 14px; border-radius:20px; border:none; width:320px; font-size:14px; outline:none; }
+    .navbar .icons { display:flex; gap:20px; font-size:14px; align-items:center; }
+    .icons span:hover { transform:scale(1.2); transition:0.3s ease; color:#00a78e; }
+
+    /* Hero */
+    .hero-banner { background: linear-gradient(to right,#00a78e,#007a5c); color:#fff; text-align:center; padding:60px 20px; animation:fadeIn 1.5s ease-in-out; }
+    .hero-banner h1 { font-size:38px; margin-bottom:10px; }
+    .hero-banner p { font-size:18px; }
+
+    /* Products Grid */
+    .products { max-width:1200px; margin:50px auto; padding:0 20px; }
+    .products h2 { text-align:center; font-size:2.4rem; margin-bottom:36px; color:#00a78e; text-transform:uppercase; letter-spacing:1px; }
+    .grid { display:flex; flex-wrap:wrap; justify-content:center; gap:28px; }
+    .card { background:#222; border-radius:14px; padding:20px; width:260px; text-align:center; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.3); transition: transform 0.3s, box-shadow 0.3s; display:flex; flex-direction:column; align-items:center; }
+    .card:hover { transform:translateY(-8px) scale(1.04); box-shadow:0 16px 32px rgba(0,167,142,0.2); background:#262f2f; }
+    .card img { width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:16px; transition:transform 0.3s; }
+    .card:hover img { transform:scale(1.05); }
+    .card h3 { margin-bottom:8px; font-size:1.1rem; }
+    .card p { margin-bottom:12px; font-size:0.95rem; color:#ccc; }
+    .card .price { font-weight:700; font-size:1rem; color:#00a78e; margin-bottom:12px; }
+    .card button { margin-top:auto; padding:10px 24px; border:none; border-radius:25px; background:#00a78e; color:#fff; cursor:pointer; font-weight:700; transition:background 0.3s, transform 0.3s; }
+    .card button:hover { background:#007a5c; transform:scale(1.05); }
+
+    /* Footer */
+    .footer { background: linear-gradient(to right,#007a5c,#004d3d); color:#fff; padding:40px 20px; text-align:center; margin-top:50px; }
+    .footer h2 { font-size:24px; margin-bottom:15px; }
+    .footer p { font-size:16px; margin-bottom:20px; }
+    .footer button { padding:12px 25px; font-size:16px; border:none; border-radius:25px; background:#fff; color:#007a5c; cursor:pointer; transition: all 0.3s; }
+    .footer button:hover { background:#00a78e; color:#fff; transform:scale(1.05); }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @media (max-width:768px){ .grid { flex-direction:column; gap:20px; } .navbar input{width:100%;} }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <div class="logo"><a href="index.html" class="custom-link">Abhishek Sales</a>
+
+<style>
+  .custom-link {
+    color: inherit;           /* Inherits text color from parent, or you can use any color like black */
+    text-decoration: none;    /* Removes underline */
+  }
+
+  /* Optional: Change color on hover */
+  .custom-link:hover {
+    color:                /* Change link color on hover */
+    text-decoration ; /* Add underline on hover if you want */
+  }
+</style>
+</div>
+      <div class="menu-btn">
+        <div style="display:flex; align-items:center">
+          <div class="bars"><span></span><span></span><span></span></div>
+          <span>Menu</span>
+        </div>
+        <div class="dropdown">
+          <a href="hp.html">HP</a>
+          <a href="dell.html">Dell</a>
+          <a href="lenovo.html">Lenovo</a>
+          <a href="apple.html">Apple</a>
+        </div>
+      </div>
+    </div>
+    <input type="text" placeholder="Search for laptops..." />
+    <div class="icons"><span>📍 Varanasi</span> <span>👤</span> <span>🛒</span></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-banner">
+    <h1>Explore HP Laptops</h1>
+    <p>Find your perfect HP laptop with top features and unbeatable prices</p>
+  </div>
+
+  <!-- Products -->
+  <div class="products">
+    <h2>Top HP Picks</h2>
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <h2>Ready to Upgrade?</h2>
+    <p>Shop HP laptops with amazing offers and fast delivery</p>
+    <button>Shop Now</button>
+  </div>
+
+  <script>
+    // Dropdown menu
+    const menuBtn = document.querySelector(".menu-btn");
+    const dropdown = document.querySelector(".dropdown");
+    let hideTimer;
+    menuBtn.addEventListener("mouseenter",()=>{ clearTimeout(hideTimer); dropdown.classList.add("show"); });
+    menuBtn.addEventListener("mouseleave",()=>{ hideTimer=setTimeout(()=>dropdown.classList.remove("show"),600); });
+    dropdown.addEventListener("mouseenter",()=>clearTimeout(hideTimer));
+    dropdown.addEventListener("mouseleave",()=>{ hideTimer=setTimeout(()=>dropdown.classList.remove("show"),600); });
+
+    // Dynamic HP products
+    const products = [
+      {name:"HP Pavilion 15", desc:"Intel i5 | 8GB RAM | 512GB SSD", price:54990, img:"hp pav.jpg"},
+      {name:"HP Envy x360", desc:"Ryzen 7 | 16GB RAM | 512GB SSD", price:74990, img:"hp envy.jpg"},
+      {name:"HP Omen Gaming", desc:"Intel i7 | RTX 3060 | 16GB RAM", price:124990, img:"hp omen.jpg"},
+      {name:"HP Spectre x360", desc:"Intel i7 | 16GB RAM | 1TB SSD", price:144990, img:"HP Spectre.jpg"},
+      {name:"HP ProBook 450", desc:"Intel i5 | 8GB RAM | 512GB SSD", price:59990, img:"hp probook.jpg"},
+      {name:"HP Victus Gaming", desc:"Ryzen 5 | RTX 3050 | 16GB RAM", price:84990, img:"hp victus.jpg"},
+      {name:"HP EliteBook 840", desc:"Intel i7 | 16GB RAM | 512GB SSD", price:109990, img:"hp elite.jpg"},
+      {name:"HP Chromebook 14", desc:"Intel Celeron | 4GB RAM | 64GB eMMC", price:19990, img:"hp chromebook.jpg"},
+      {name:"HP Pavilion Gaming", desc:"Ryzen 5 | GTX 1650 | 8GB RAM", price:62990, img:"images/hp-pavilion-gaming.jpg"},
+      {name:"HP Omen 16", desc:"Intel i7 | RTX 3060 | 16GB RAM", price:134990, img:"images/hp-omen-16.jpg"},
+      {name:"HP Envy 13", desc:"Intel i5 | 8GB RAM | 512GB SSD", price:69990, img:"images/hp-envy-13.jpg"},
+      {name:"HP Spectre Folio", desc:"Intel i7 | 16GB RAM | 1TB SSD", price:149990, img:"images/hp-spectre-folio.jpg"}
+    ];
+
+    const grid = document.getElementById("productGrid");
+    products.forEach(p=>{
+      grid.innerHTML += `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <p class="price">₹${p.price.toLocaleString("en-IN")}</p>
+          <button>Add to Cart</button>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
